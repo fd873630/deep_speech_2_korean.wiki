@@ -30,6 +30,16 @@ pcm_to_wav.py
 
 channels = 1, bit_depth = 16 , sampling_rate = 16000
 
+# split data by train, test, val
+
+AI_hub의 데이터에 대한 csv를 만들었습니다.
+
+make_csv_for_AI_hub.py
+
+1 ~ 622545를 랜덤하게 섞어 98%는 train dataset , 2%는 test dataset, 2%는 validation dataset을 만들었습니다.
+
+random_csv.py
+
 # Reference
 
 https://github.com/sooftware/KoSpeech/wiki/Preparation-before-Training
