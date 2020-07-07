@@ -14,5 +14,5 @@ deep speech 모델은 연산량이 많이 때문에 최적화 및 연산이 중�
 
 <div>
 <src="https://user-images.githubusercontent.com/43025347/86789998-e1938d80-c0a2-11ea-8afb-296a532dae28.png">
-
+</div>
 (아직 작성중 입니다.)
