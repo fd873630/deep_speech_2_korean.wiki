@@ -50,10 +50,10 @@ Var: 분산 E: 평균 r, b : learnable parameters
 위의 그림에서 확인할수 있듯이 깊은 모델일수록 sequence-wise normalization이 효과가 좋다고 합니다.
   
 하지만 여기에서도 문제점이 있는데 바로 training에서는 학습이 잘되지만 sigle utterance만 들어가는 ASR시스템에서 결과가 좋지 못하다는 것입니다.
-그래서 여기에서는 각각의 뉴런을 normalize하는 방법을 사용한다고 합니다.(train동안 수집된 뉴련의 (평균과 분산)의 평균을 저장)
+그래서 여기에서는 각각의 뉴런을 normalize하는 방법을 사용한다고 합니다.(train동안 수집된 뉴련의 (평균과 분산)의 평균을 저장) -> 이 부분은 코드에 없는것 같음 추후에 다시 찾아봐야 함
 
 data/model.py -> class SequenceWise
-(rnn = BatchRNN(input_size=rnn_input_size, hidden_size=rnn_hidden_size, rnn_type=rnn_type,                       bidirectional=bidirectional, batch_norm=False) 기본 설정이 bath_norm 안하는것 같은데 그러면 따로 저장하는곳을 찾아야 되는데?? 추후 찾아볼 예정)
 
+(맨처음 rnn layer는 다음과 같이 batch_norm을 안함, 이유는 추후에 찾아보고 올리겠습니다!)
 
 (작성중 입니다.)
