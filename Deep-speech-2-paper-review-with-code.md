@@ -53,7 +53,7 @@ Var: 분산 E: 평균 r, b : learnable parameters
 그래서 여기에서는 각각의 뉴런을 normalize하는 방법을 사용한다고 합니다.(train동안 수집된 뉴련의 (평균과 분산)의 평균을 저장)
 
 data/model.py -> class SequenceWise
+(rnn = BatchRNN(input_size=rnn_input_size, hidden_size=rnn_hidden_size, rnn_type=rnn_type,                       bidirectional=bidirectional, batch_norm=False) 기본 설정이 bath_norm 안하는것 같은데 그러면 따로 저장하는곳을 찾아야 되는데?? 추후 찾아볼 예정)
 
 
-
-(아직 작성중 입니다.)
+(작성중 입니다.)
