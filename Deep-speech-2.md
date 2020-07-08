@@ -1,4 +1,4 @@
-# Deep speech 2
+__# Deep speech 2
 본 글은 Deep Speech 2: End-to-End Speech Recognition in English and Mandarin를 읽고 간단히 정리한 글입니다.
 
 논문 링크 : https://arxiv.org/abs/1512.02595
@@ -22,33 +22,35 @@ x는 single utterance이고 y는 label
 
 ## Batch Normalization for Deep RNNs
 효과적으로 최적화 하기위해서 batch normalization을 한다고 합니다.  
-
+  
 Batch Normalization이란?  
-
+  
 <div>
 <img width = "300" src = "https://user-images.githubusercontent.com/43025347/86879169-822a9180-c125-11ea-91bd-0be3be1ccc93.png">
 </div>  
-
+  
 Var: 분산 E: 평균 r, b : learnable parameters  
-
+  
 <div>
 <img width = "300" src = "https://user-images.githubusercontent.com/43025347/86879981-fdd90e00-c126-11ea-94a2-9a8a36a615cc.png">
 </div>  
-
-
+  
  -> 기존의 batch normalization인 미니 배치의 single time-step에 걸친 축적은 효과가 없다고 합니다.  
-
+  
 <div>
 <img width = "300" src = "https://user-images.githubusercontent.com/43025347/86880001-03365880-c127-11ea-8542-0ceabf68aa37.png">
 </div>  
-
+  
  -> 위의 문제를 해결하기 위해서 sequence-wise normalization을 사용한다.  
-
+  
 <div>
 <img width = "500" src = "https://user-images.githubusercontent.com/43025347/86880626-eb130900-c127-11ea-9afb-e334f2762ec8.png">
 </div>  
   
-위의 그림에서 확인하듯이 깊은 모델이면 깊은 모델일수록 sequence-wise normalization이 효과가 좋다고 합니다.
+위의 그림에서 확인할수 있듯이 깊은 모델일수록 sequence-wise normalization이 효과가 좋다고 합니다.
+  
+하지만 여기에서도 문제점이 있는데 바로 training에서는 학습이 잘되지만 sigle utterance만 들어가는 ASR시스템에서 결과가 좋지 못하다는 것입니다.
+그래서 여기에서는 각각의 뉴런을 normalize하는 방법을 사용한다고 합니다.(train동안 수집된 뉴련의 (평균과 분산)의 평균을 저장)
 
 
 
