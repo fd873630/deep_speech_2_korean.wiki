@@ -56,4 +56,27 @@ data/model.py -> class SequenceWise
 
 (맨처음 rnn layer는 다음과 같이 batch_norm을 안함, 이유는 추후에 찾아보고 올리겠습니다!)
 
+
+## SortaGrad
+길이가 긴 예제를 학습하는 방법에는 기존에는 truncating backpropagation이 쓰였다고 합니다.
+하지만 위의 방법은 독립적으로 긴 term을 이해할 수 있는 성능을 제한 시킨다는 문제점이 있다고 합니다.
+그래서 위의 문제를 해결하기 위해서 본 논문에서는 SortaGrad라는 방법을 사용하기로 하였습니다.
+  
+간단히 얘기하자면 어려운(긴 거) 먼저 학습시키자! 라는 방법입니다.
+1) In the first training epoch, we iterate through the training set in increasing order of the length of the longest utterance in the minibatch.
+- 첫번째 에폭에서 미니 배치 안에서 가장 긴 순서대로 배치하여서 학습시킨다.
+  
+2) After the first epoch, training reverts back to a random order over minibatches
+- 첫번째 에폭이 끝나면 다시 랜덤학습으로 돌아간다
+ 
+특히 SortaGrads는 batch norm이 없는 네트워크에서 좋은 결과를 낸다고 합니다. (batch norm을 안하면 numerically 덜 안정하기 때문)
+
+data/model.py -> class BatchRNN -> nn.utils.rnn.pack_padded_sequence(x, output_lengths),  nn.utils.rnn.pad_packed_sequence(x)
+
+여기에서는 PackedSequence는 계산을 효율적으로 계산하도록 도와주는데 여기에서 길이 순으로 자동 정렬해준다. 여기에서 SortaGrads의 효과를 보는것 같다.
+
+참고 : https://simonjisu.github.io/nlp/2018/07/05/packedsequence.html
+
+## Comparison of simple RNNs and GRUs
+
 (작성중 입니다.)
