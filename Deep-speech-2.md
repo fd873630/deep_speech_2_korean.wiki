@@ -36,19 +36,19 @@ Var: 분산 E: 평균 r, b : learnable parameters
 </div>  
 
 
-기존의 batch normalization인 미니 배치의 single time-step에 걸친 축적은 효과가 없다고 합니다.  
+ -> 기존의 batch normalization인 미니 배치의 single time-step에 걸친 축적은 효과가 없다고 합니다.  
 
 <div>
 <img width = "300" src = "https://user-images.githubusercontent.com/43025347/86880001-03365880-c127-11ea-8542-0ceabf68aa37.png">
 </div>  
 
-위의 문제를 해결하기 위해서 sequence-wise normalization을 사용한다.  
+ -> 위의 문제를 해결하기 위해서 sequence-wise normalization을 사용한다.  
 
 <div>
 <img width = "500" src = "https://user-images.githubusercontent.com/43025347/86880626-eb130900-c127-11ea-9afb-e334f2762ec8.png">
 </div>  
-
-
+  
+위의 그림에서 확인하듯이 깊은 모델이면 깊은 모델일수록 sequence-wise normalization이 효과가 좋다고 합니다.
 
 
 
