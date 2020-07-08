@@ -17,5 +17,41 @@ deep speech 모델은 연산량이 많이 때문에 최적화 및 연산이 중�
 </div>
 
 DS2 system의 architecture는 다음과 같습니다.
+training set은 X = {(x(1), y(1)), (x(2), y(2)),...} 이런식으로 세팅되어 있습니다.
+x는 single utterance이고 y는 label
+
+## Batch Normalization for Deep RNNs
+효과적으로 최적화 하기위해서 batch normalization을 한다고 합니다.  
+
+Batch Normalization이란?  
+
+<div>
+<img width = "300" src = "https://user-images.githubusercontent.com/43025347/86879169-822a9180-c125-11ea-91bd-0be3be1ccc93.png">
+</div>  
+
+Var: 분산 E: 평균 r, b : learnable parameters  
+
+<div>
+<img width = "300" src = "https://user-images.githubusercontent.com/43025347/86879981-fdd90e00-c126-11ea-94a2-9a8a36a615cc.png">
+</div>  
+
+
+기존의 batch normalization인 미니 배치의 single time-step에 걸친 축적은 효과가 없다고 합니다.  
+
+<div>
+<img width = "300" src = "https://user-images.githubusercontent.com/43025347/86880001-03365880-c127-11ea-8542-0ceabf68aa37.png">
+</div>  
+
+위의 문제를 해결하기 위해서 sequence-wise normalization을 사용한다.  
+
+<div>
+<img width = "500" src = "https://user-images.githubusercontent.com/43025347/86880626-eb130900-c127-11ea-9afb-e334f2762ec8.png">
+</div>  
+
+
+
+
+
+
 
 (아직 작성중 입니다.)
