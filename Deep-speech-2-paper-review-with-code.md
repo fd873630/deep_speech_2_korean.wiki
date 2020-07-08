@@ -52,7 +52,7 @@ Var: 분산 E: 평균 r, b : learnable parameters
 하지만 여기에서도 문제점이 있는데 바로 training에서는 학습이 잘되지만 sigle utterance만 들어가는 ASR시스템에서 결과가 좋지 못하다는 것입니다.
 그래서 여기에서는 각각의 뉴런을 normalize하는 방법을 사용한다고 합니다.(train동안 수집된 뉴련의 (평균과 분산)의 평균을 저장)
 
-
+data/model.py -> class SequenceWise
 
 
 
