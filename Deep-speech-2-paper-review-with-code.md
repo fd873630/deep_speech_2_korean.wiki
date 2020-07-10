@@ -146,5 +146,9 @@ Data 양을 증가 시키면 더욱 WER이 줄어드는것을 확인 할 수 있
 <img width = "400" src = "https://user-images.githubusercontent.com/43025347/87128135-133a6d80-c2ca-11ea-813d-848e56c9c7b5.png">
 </div> 
 
+# Results
+
+
+
 
 (작성중 입니다.)
