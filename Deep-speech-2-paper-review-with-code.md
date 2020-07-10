@@ -71,7 +71,9 @@ data/model.py -> class SequenceWise
  
 특히 SortaGrads는 batch norm이 없는 네트워크에서 좋은 결과를 낸다고 합니다. (batch norm을 안하면 numerically 덜 안정하기 때문)
 
-data/model.py -> class BatchRNN -> nn.utils.rnn.pack_padded_sequence(x, output_lengths),  nn.utils.rnn.pad_packed_sequence(x)
+data/model.py -> class BatchRNN ->  
+nn.utils.rnn.pack_padded_sequence(x, output_lengths),  
+nn.utils.rnn.pad_packed_sequence(x)
 
 여기에서는 PackedSequence는 계산을 효율적으로 계산하도록 도와주는데 여기에서 길이 순으로 자동 정렬해준다. 여기에서 SortaGrads의 효과를 보는것 같다.
 
