@@ -125,7 +125,9 @@ Bidirectional RNN은 모든 값들이 들어가야함으로 online이나 low-lat
 딥러닝 시스템은 라벨이 부착된 훈련 데이터를 필요로 하는데 본 논문에서는 공개 데이터셋을 이용했다고 합니다.
   
 ## Dataset Construction
+여러 데이터를 종합해서 살펴 보았더니 (English-3600 hours, Mandarin-1400 hours)중에서 잡음이 많고 긴 오디오 clip이 생성된 사실을 발견했다고 합니다. 그러한 데이터들은 몇 분에서 몇 시간 이상이고 Training 동안에 RNN을 unroll 하는것은 비현실적이기 때문에 새로운 파이프라인을 추가했다고 합니다.  
 
+파이프 라인의 first step은 CTC로 훈련된 기존의 bidirectional RNN 모델을 사용하여 오디오 프레임에 align하는것이다. audio-transcript pair가 (x, y) 다음과 같은 pair할때 다음과 같이 maximize한다.
 
 
 (작성중 입니다.)
