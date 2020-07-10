@@ -10,7 +10,7 @@ deep speech 모델은 연산량이 많이 때문에 최적화 및 연산이 중�
 모델을 성공적으로 최적화하기 위해 우리는 RNN에 대해 Batch Normalization과 새로 도입한 SortaGrad를 사용한다고 하고 다음과 같은 방법으로 계산량을 약 3배 감소시킨다고 합니다. 이러한 방법들은 CTC와 잘 작동하기 위해서는 약간의 수정이 필요하다고 합니다.
 마지막으로, bidirectional recurrent layers를 사용하지만 unidirectional recurrent layers만을 사용하여 더 좋은 결과를 냈다고 합니다.
 
-## Preliminaries
+# Preliminaries
 
 <div>
 <img width="400" src="https://user-images.githubusercontent.com/43025347/86789998-e1938d80-c0a2-11ea-8afb-296a532dae28.png">
@@ -125,9 +125,17 @@ Bidirectional RNN은 모든 값들이 들어가야함으로 online이나 low-lat
 딥러닝 시스템은 라벨이 부착된 훈련 데이터를 필요로 하는데 본 논문에서는 공개 데이터셋을 이용했다고 합니다.
   
 ## Dataset Construction
-여러 데이터를 종합해서 살펴 보았더니 (English-3600 hours, Mandarin-1400 hours)중에서 잡음이 많고 긴 오디오 clip이 생성된 사실을 발견했다고 합니다. 그러한 데이터들은 몇 분에서 몇 시간 이상이고 Training 동안에 RNN을 unroll 하는것은 비현실적이기 때문에 새로운 파이프라인을 추가했다고 합니다.  
+여러 데이터를 종합해서 살펴 보았더니 (English-3600 hours, Mandarin-1400 hours)중에서 long audio clip 과 noisy transcription이 생성된 사실을 발견했다고 합니다. 그러한 데이터들은 몇 분에서 몇 시간 이상이고 Training 동안에 RNN을 unroll 하는것은 비현실적이기 때문에 새로운 파이프라인(segmentation and filtering)을 추가했다고 합니다. 이 파이프라인을 통해 shorter utterance 와 erroneous transcription을 만들었다고 합니다.  
+  
+1. CTC로 훈련된 기존의 bidirectional RNN 모델을 사용하여 오디오 frame에 맞춰 transcription을 align한다.  
+<div>
+<img width = "400" src = "https://user-images.githubusercontent.com/43025347/87122314-999d8200-c2bf-11ea-98bb-79420e18dae7.png">
+</div> 
+audio-transcript pair가 (x, y) 다음과 같은 pair할때 다음과 같이 maximize되는것을 확인할 수 있는데 이것은 근본적으로 CTC로 훈련된 RNN 모델을 사용한 Viterbi alignment라고 합니다.  
+원래 CTC는 어느정도의 지연 후에 모든 문자를 방출하는데 이런 경우는 unidirectional RNN에서 발생한다고 합니다. 하지만 bidiriectional Rnn은 정확한 alignment를 만들어 내는것을 알아냈다고 합니다.   
+  
+이러한 
 
-파이프 라인의 first step은 CTC로 훈련된 기존의 bidirectional RNN 모델을 사용하여 오디오 프레임에 align하는것이다. audio-transcript pair가 (x, y) 다음과 같은 pair할때 다음과 같이 maximize한다.
 
 
 (작성중 입니다.)
