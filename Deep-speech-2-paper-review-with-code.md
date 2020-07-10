@@ -127,15 +127,24 @@ Bidirectional RNN은 모든 값들이 들어가야함으로 online이나 low-lat
 ## Dataset Construction
 여러 데이터를 종합해서 살펴 보았더니 (English-3600 hours, Mandarin-1400 hours)중에서 long audio clip 과 noisy transcription이 생성된 사실을 발견했다고 합니다. 그러한 데이터들은 몇 분에서 몇 시간 이상이고 Training 동안에 RNN을 unroll 하는것은 비현실적이기 때문에 새로운 파이프라인(segmentation and filtering)을 추가했다고 합니다. 이 파이프라인을 통해 shorter utterance 와 erroneous transcription을 만들었다고 합니다.  
   
-1. CTC로 훈련된 기존의 bidirectional RNN 모델을 사용하여 오디오 frame에 맞춰 transcription을 align한다.  
+파이프 라인의 첫번째는 CTC로 훈련된 기존의 bidirectional RNN 모델을 사용하여 오디오 frame에 맞춰 transcription을 align하는것입니다.  
 <div>
 <img width = "400" src = "https://user-images.githubusercontent.com/43025347/87122314-999d8200-c2bf-11ea-98bb-79420e18dae7.png">
 </div> 
 audio-transcript pair가 (x, y) 다음과 같은 pair할때 다음과 같이 maximize되는것을 확인할 수 있는데 이것은 근본적으로 CTC로 훈련된 RNN 모델을 사용한 Viterbi alignment라고 합니다.  
-원래 CTC는 어느정도의 지연 후에 모든 문자를 방출하는데 이런 경우는 unidirectional RNN에서 발생한다고 합니다. 하지만 bidiriectional Rnn은 정확한 alignment를 만들어 내는것을 알아냈다고 합니다.   
+원래 CTC는 어느정도의 지연 후에 모든 문자를 방출하는데 이런 경우는 unidirectional RNN에서 발생한다고 합니다. 하지만 bidiriectional RNN은 정확한 alignment를 만들어 내는것을 알아냈다고 합니다.   
   
-이러한 
+파이파라인의 마지막은 잘못 alignment된것을 제거하는것 입니다.
+(추후에 추가)
 
+## Data Augmentation
+노이즈를 추가하여서 훈련 데이터의 크기를 증가시켰다고 합니다. 하지만 너무 많은 소음의 증가는 최적화를 어렵게 하고 더 나쁜 결과를 초래할 수 있어 무작위로 선택된 발언의 40%만 더하는 것이 좋은결과를 내는것을 확인하였다고 합니다.
+
+## Scaling Data
+Data 양을 증가 시키면 더욱 WER이 줄어드는것을 확인 할 수 있다고 합니다. 특히 데이터를 수집할때 다양한 스피커, 배경잡음 , 환경 및 마이크 하드웨어를 포함하여 여러자지의 음성 컨텍스트의 수를 늘리는것 또한 좋은 결과를 얻을수 있을것이라고 본 저자는 추정하고 있습니다. 
+<div>
+<img width = "400" src = "https://user-images.githubusercontent.com/43025347/87128135-133a6d80-c2ca-11ea-813d-848e56c9c7b5.png">
+</div> 
 
 
 (작성중 입니다.)
