@@ -17,8 +17,8 @@ deep speech 모델은 연산량이 많이 때문에 최적화 및 연산이 중�
 </div>
 
 DS2 system의 architecture는 다음과 같습니다.
-training set은 X = {(x(1), y(1)), (x(2), y(2)),...} 이런식으로 세팅되어 있습니다.
-x는 single utterance이고 y는 label
+training set은 X = {(x(1), y(1)), (x(2), y(2)),...} 이런식으로 세팅되어 있습니다.  
+(x = single utterance, y = label)
 
 ## Batch Normalization for Deep RNNs
 효과적으로 최적화 하기위해서 batch normalization을 한다고 합니다.  
