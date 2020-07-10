@@ -115,5 +115,17 @@ Bidirectional RNN은 모든 값들이 들어가야함으로 online이나 low-lat
 <img width = "500" src = "https://user-images.githubusercontent.com/43025347/87117486-a320ed00-c2b3-11ea-8dc9-58e9c1884675.png">
 </div> 
 
+## Language Model
+(LM은 생략 하겠습니다! 추후 공부후에 추가하도록 하겠습니다)
+
+## Adaptation to Mandarin
+(Mandarin 부분도 생략하겠습니다. 이 부분은 한번 읽어보시면 될것 같습니다.)
+
+# Training Data
+딥러닝 시스템은 라벨이 부착된 훈련 데이터를 필요로 하는데 본 논문에서는 공개 데이터셋을 이용했다고 합니다.
+  
+## Dataset Construction
+
+
 
 (작성중 입니다.)
