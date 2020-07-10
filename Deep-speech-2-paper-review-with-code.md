@@ -91,6 +91,20 @@ However, in later results (Section 6) we find that as we scale up the model size
 -> 하지만 fixed computational budget을 위해 모델을 키울때 simple RNN network가 좀더 좋은 성능을 내는것을 확인할 수 있었다고 합니다.
 
 ## Frequency Convolutions
+기존의 음성파일은 길이가 길고 잡음도 섞여 있기 때문에 모든 스펙토그램을 그대로 쓰는것은 좋지 못하다고 판단하고 앞단에 Convolution 층을 추가해 다음과 같은 문제를 해결했다고 합니다.  
+또한 2D Convolution과 1D Convolution을 테스트 해본 결과 1D Convolution은 아주 조금의 성능향상이 있었고 2D Convolution은 특히 소음이 많은 환경에서 큰 성능 향상을 제공하였다고 합니다.  
+<div>
+<img width = "700" src = "https://user-images.githubusercontent.com/43025347/87115666-d9a83900-c2ae-11ea-9ba9-565543735ac1.png">
+</div> 
+  
+(최근 들어서는 LAS 논문에서도 encoder 부분을 plstm을 사용하지 않고 CNN층을 사용하는것을 확인할 수 있습니다.)
+
+## Striding
+
+위에서도 말했듯이 음성 데이터는 매우 길이가 길기 때문에 훈련을 가속화하기 위해 여러가지 방법을 사용하는데 대표적으로 사용하는것이 다운 샘플링 방법입니다. 하지만 이러한 다운 샘플링은 계산 횟수와 시간은 줄어들지만 성능은 저하되는것을 확인 할 수 있다고 합니다.
+
+본 논문에서는 중국어를 학습할때는 (striding in the straightforward way.)를 사용하였지만 영어에서는 least one time-step per output character 와 수많은 알파벳이 time-step에 들어있을 확률이 매우 높기 때문에 정확도가 떨어지는 문제가 발생한다고 합니다. 이것을 극복하기 위해서 labelling함으로써 단순한 알파벳뿐만 아니라 [th, e, space, ca, t, space, sa, t] 다음과 같이 라벨링을 하여서 사용한다고 합니다.
+
 
 
 (작성중 입니다.)
