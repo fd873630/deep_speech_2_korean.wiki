@@ -80,5 +80,17 @@ nn.utils.rnn.pad_packed_sequence(x)
 참고 : https://simonjisu.github.io/nlp/2018/07/05/packedsequence.html
 
 ## Comparison of simple RNNs and GRUs
+language 와 speech의 최근 연구에 따르면 RNN 보다는 GRU와 LSTM을 주로 사용한다고 합니다.
+
+본 모델에서도 GRU를 사용한 모델이 simple RNN보다 잘 나온다는것을 확인했다고 합니다. 하지만 밑에서도 나와있듯이 5개 이상의 layer를 가진 GRU 네트워크는 성능을 크게 향상 시키지 못하는것을 확인 할 수 있었습니다. 저자는 다음과 같은 결과가 나온 이유는 전체 매개변수 수를 일정하게 유지하기 위해서 1층의 recurrent layer의 hidden unit 1728개를 7개의 recurrent layer의 hidden unit 768개로 얇아졌기 때문이라고 주장하고 있습니다.
+<div>
+<img width = "500" src = "https://user-images.githubusercontent.com/43025347/87110605-61d41180-c2a2-11ea-9c98-a1796656326e.png">
+</div> 
+
+However, in later results (Section 6) we find that as we scale up the model size, for a fixed computational budget the simple RNN networks perform slightly better.   
+-> 하지만 fixed computational budget을 위해 모델을 키울때 simple RNN network가 좀더 좋은 성능을 내는것을 확인할 수 있었다고 합니다.
+
+## Frequency Convolutions
+
 
 (작성중 입니다.)
