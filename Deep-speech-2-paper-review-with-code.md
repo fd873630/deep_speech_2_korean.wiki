@@ -105,6 +105,15 @@ However, in later results (Section 6) we find that as we scale up the model size
 
 본 논문에서는 중국어를 학습할때는 (striding in the straightforward way.)를 사용하였지만 영어에서는 least one time-step per output character 와 수많은 알파벳이 time-step에 들어있을 확률이 매우 높기 때문에 정확도가 떨어지는 문제가 발생한다고 합니다. 이것을 극복하기 위해서 labelling함으로써 단순한 알파벳뿐만 아니라 [th, e, space, ca, t, space, sa, t] 다음과 같이 라벨링을 하여서 사용한다고 합니다.
 
+## Row Convolution and Unidirectional Models
+Bidirectional RNN은 모든 값들이 들어가야함으로 online이나 low-latency를 요구하는 환경에서는 사용을 할 수 없는데 이 논문에서는 이러한 문제를 해결하기 위해서 단방향 새로운 단방향 구조를 제안하였습니다.
+
+새로운 단 방향 구조는 row convolution이라고 합니다. row convolution은 time-step에서 정확한 예측을 하기 위해서 미래 정보에서 일부분만 있으면 된다는 가정을 하고 고안되었다고 합니다.
+
+<div>
+<img width = "700" src = "https://user-images.githubusercontent.com/43025347/87117449-8ab0d280-c2b3-11ea-9a9d-a9498ebd2882.png">
+<img width = "500" src = "https://user-images.githubusercontent.com/43025347/87117486-a320ed00-c2b3-11ea-8dc9-58e9c1884675.png">
+</div> 
 
 
 (작성중 입니다.)
