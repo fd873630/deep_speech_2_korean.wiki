@@ -71,7 +71,7 @@ data/model.py -> class SequenceWise
  
 특히 SortaGrads는 batch norm이 없는 네트워크에서 좋은 결과를 낸다고 합니다. (batch norm을 안하면 numerically 덜 안정하기 때문)
 
-data/model.py -> class BatchRNN ->  
+deepspeech_pytorch/model.py -> class BatchRNN ->  
 nn.utils.rnn.pack_padded_sequence(x, output_lengths),  
 nn.utils.rnn.pad_packed_sequence(x)
 
@@ -114,7 +114,9 @@ Bidirectional RNN은 모든 값들이 들어가야함으로 online이나 low-lat
 <img width = "700" src = "https://user-images.githubusercontent.com/43025347/87117449-8ab0d280-c2b3-11ea-9a9d-a9498ebd2882.png">
 <img width = "500" src = "https://user-images.githubusercontent.com/43025347/87117486-a320ed00-c2b3-11ea-8dc9-58e9c1884675.png">
 </div> 
-
+  
+deepspeech_pytorch/model.py -> class Lookahead 
+  
 ## Language Model
 (LM은 생략 하겠습니다! 추후 공부후에 추가하도록 하겠습니다)
 
