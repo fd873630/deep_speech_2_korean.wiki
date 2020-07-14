@@ -64,18 +64,13 @@ data/model.py -> class SequenceWise
   
 간단히 얘기하자면 어려운(긴 거) 먼저 학습시키자! 라는 방법입니다.
 1) In the first training epoch, we iterate through the training set in increasing order of the length of the longest utterance in the minibatch.
-- 첫번째 에폭에서 미니 배치 안에서 가장 긴 순서대로 배치하여서 학습시킨다.
+- 첫번째 에폭에서 미니 배치 안에서 작은순서에서 긴 순서대로 배치하여서 학습시킨다.
   
 2) After the first epoch, training reverts back to a random order over minibatches
 - 첫번째 에폭이 끝나면 다시 랜덤학습으로 돌아간다
  
 특히 SortaGrads는 batch norm이 없는 네트워크에서 좋은 결과를 낸다고 합니다. (batch norm을 안하면 numerically 덜 안정하기 때문)
 
-deepspeech_pytorch/model.py -> class BatchRNN ->  
-nn.utils.rnn.pack_padded_sequence(x, output_lengths),  
-nn.utils.rnn.pad_packed_sequence(x)
-
-여기에서는 PackedSequence는 계산을 효율적으로 계산하도록 도와주는데 여기에서 길이 순으로 자동 정렬해준다. 여기에서 SortaGrads의 효과를 보는것 같다.
 
 참고 : https://simonjisu.github.io/nlp/2018/07/05/packedsequence.html
 
@@ -167,6 +162,20 @@ Data 양을 증가 시키면 더욱 WER이 줄어드는것을 확인 할 수 있
   
 당연하게도 파라미터의 개수 즉 모델 사이즈를 크게 하면 할수록 효과가 좋게 나오는것을 확인 할 수 있습니다. 또한, 앞에서 언급한대로 파라미터의 값을 최대 1억개이상으로 늘리면 GRU보다 simple RNN이 조금이지만 더 나은 성능을 발휘하고 속도도 좀더 빠르다고 합니다. (stride는 3, bigram으로 출력)
 
-### Read Speech
+### Read Speech, Accented Speech, Noisy Speech
+본 논문에서는 모델의 실제 적용성을 확인하기 위해서 여러 데이터 셋을 이용하여 확인하였다고 합니다.  
+  
+1. Read Speech test set - 4개의 테스트 세트 중 3개 테스트 세트에서 인간을 능가한다고 합니다.  
+2. Accented Speech - 억양차이를 가지는 테스트 세트인데 인도억양을 제외한 모든 데이터 셋인데 DS1보다 좋은 결과를 냈다고 합니다.  
+3. Noisy Speech - 노이즈가 없을 때의 성능은 인간을 능가하지만 노이즈가 많이 있을 때는 인간보다 성능이 낮게 나오는것을 확인할 수 있다고 합니다.
 
-(작성중 입니다.)
+# Conclusion
+기존 DS1 보다 더 많은 데이터와 더 큰 모델을 활용함으로써 인간의 성능과의 격차를 줄였다는것을 확인하였다고 합니다. 또한 기존의 전통적인 방법과 다르게 새로운 언어에 빠르게 적용될 수 있다는 것을 확인하였다는것을 확인하였다고 합니다. 저자는 음성 인식을 위한 end-to-end 딥러닝의 가치를 확인 하였고 기술들이 확장될 것이라고 생각한다고 결론지었습니다.
+
+# 간단한 리뷰를 마치면서...
+처음 github에 논문을 정리해 올리는거라 많이 부족하고 정확하지 않을 수 있습니다. 또한, 컴퓨터 사이언스와 중국어 부분은 정리하지 않았는데 일단 음성 인식 부분에 초점을 맞추고 싶어 그렇게 진행햐였습니다. 추후에 공부후에 추가하도록 하겠습니다! 부족한 정리 봐주셔서 감사합니다.
+  
+어떠한 피드백이나 조언, 질문등 모두 감사히 받겠습니다.
+fd873630@naver.com
+인하대학교 전자공학과 4학년 정지호
+
