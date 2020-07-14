@@ -164,6 +164,9 @@ Data 양을 증가 시키면 더욱 WER이 줄어드는것을 확인 할 수 있
 <div>
 <img width = "400" src = "https://user-images.githubusercontent.com/43025347/87391944-9cadb080-c5e6-11ea-8a53-d6321d84143c.png">
 </div> 
+  
+당연하게도 파라미터의 개수 즉 모델 사이즈를 크게 하면 할수록 효과가 좋게 나오는것을 확인 할 수 있습니다. 또한, 앞에서 언급한대로 파라미터의 값을 최대 1억개이상으로 늘리면 GRU보다 simple RNN이 조금이지만 더 나은 성능을 발휘하고 속도도 좀더 빠르다고 합니다. (stride는 3, bigram으로 출력)
 
+### Read Speech
 
 (작성중 입니다.)
