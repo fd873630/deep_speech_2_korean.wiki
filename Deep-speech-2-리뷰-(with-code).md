@@ -149,8 +149,21 @@ Data 양을 증가 시키면 더욱 WER이 줄어드는것을 확인 할 수 있
 </div> 
 
 # Results
+본 논문에서는 실제 적용 가능성을 확인하기 위해 내부 데이터셋과 외부 데이터 셋을 사용했다고 합니다.
 
+* hyperparameter  
+-학습 epoch : 20  
+-optimizer : stochastic gradient descent with Nesterov momentum (momentum 0.99)
+-minibatch size : 512  
+-learning rate : [1x10^-4, 6x10^-4] annealed by a constant factor of 1.2 after each epoch
 
+## English
+실험 결과 최상의 결과를 내는 DS2 모델은 3개의 2D convolution layer 와 7개의 rnn layer, batch normalization과 함께 1개의 fully-connected layer, 총 11개의 layer로 구성되어있다고 합니다. 직접 사람의 인식 수준과 비교해 보았을때 거의 인간 수준의 성과를 낸다고 합니다.
+
+### Model Size 
+<div>
+<img width = "400" src = "https://user-images.githubusercontent.com/43025347/87391944-9cadb080-c5e6-11ea-8a53-d6321d84143c.png">
+</div> 
 
 
 (작성중 입니다.)
